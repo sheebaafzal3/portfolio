@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheeba Afzal | Computer Science Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-GAy0m8dAe+OQPL7qBLAM8azx5Xx6p4G7dE8e/H2bU4U/0wx74mtoOaZz2ERoZwDwlHkNsoZ7sWg3l5WkYZJ+2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #f8fbff;
+      --white: #ffffff;
+      --text: #111f3b;
+      --muted: #5f6a89;
+      --primary: #2b65ff;
+      --purple: #5d3eff;
+      --shadow: 0 20px 45px rgba(32, 40, 80, 0.08);
+      --dark-bg: #0f1419;
+      --dark-white: #1a1a1a;
+      --dark-text: #e6e6e6;
+      --dark-muted: #a0a0a0;
+    }
+    [data-theme="dark"] {
+      --bg: var(--dark-bg);
+      --white: var(--dark-white);
+      --text: var(--dark-text);
+      --muted: var(--dark-muted);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    a { color: var(--primary); text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: auto; }
+    .preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--white); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    .preloader .spinner { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    header { background: var(--white); padding: 1rem 0; position: fixed; top: 0; width: 100%; z-index: 100; box-shadow: 0 1px 15px rgba(15, 34, 84, 0.1); transition: background 0.3s; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .nav-title { font-size: 1.15rem; font-weight: 700; color: var(--purple); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a { font-weight: 600; padding: 0.4rem 0.7rem; border-radius: 0.6rem; transition: all 0.25s ease; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(43, 101, 255, 0.12); color: var(--primary); }
+    .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--text); }
+    .theme-toggle { cursor: pointer; font-size: 1.2rem; margin-left: 1rem; transition: color 0.3s; }
+    .theme-toggle:hover { color: var(--primary); }
+    .scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: var(--primary); z-index: 1000; transition: width 0.1s; }
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; background: var(--primary); color: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 100; }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: scale(1.1); }
+    .hero { padding: 5rem 0 3rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; min-height: 100vh; }
+    .hero-left { max-width: 520px; }
+    .hero-left h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 5vw, 2.8rem); color: var(--text); }
+    .hero-left .typing { font-size: 1.2rem; color: var(--primary); font-weight: 600; }
+    .hero-left p { margin: 0 0 1.2rem; color: var(--muted); font-size: 1.1rem; }
+    .hero-left .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-left .btn { display: inline-flex; align-items: center; gap:0.6rem; background: var(--primary); color: #fff; border: 0; border-radius: 0.7rem; padding: 0.75rem 1.2rem; font-weight: 700; cursor:pointer; box-shadow: 0 12px 22px rgba(43, 101, 255, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .hero-left .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(43, 101, 255, 0.35); }
+    .hero-left .btn.secondary { background: var(--purple); box-shadow: 0 12px 22px rgba(93, 62, 255, 0.25); }
+    .hero-left .btn.secondary:hover { box-shadow: 0 16px 28px rgba(93, 62, 255, 0.35); }
+    .hero-right { text-align: center; }
+    .hero-right .hero-badge { display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(43, 101, 255, 0.1); color: var(--primary); border-radius: 999px; padding: 0.45rem 0.75rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .section { padding: 3rem 0; opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+    .section.visible { opacity: 1; transform: translateY(0); }
+    .card { background: var(--white); border-radius: 1rem; box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 1.2rem; overflow: hidden; position: relative; border: 1px solid rgba(242, 246, 255, 0.5); transition: background 0.3s, box-shadow 0.3s; }
+    .card:hover { box-shadow: 0 25px 50px rgba(32, 40, 80, 0.12); }
+    .section-title { font-size: 1.6rem; margin: 0 0 0.8rem; color: var(--text); display:flex; align-items:center; gap:0.6rem; }
+    .section-title i { color: var(--purple); }
+    .about-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .about-card { background: var(--white); border-radius: 0.8rem; padding: 1rem; text-align: center; transition: transform 0.3s; }
+    .about-card:hover { transform: translateY(-5px); }
+    .about-card i { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .skills-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .skill-item { background: var(--white); border-radius: 0.8rem; padding: 1rem; text-align: center; position: relative; overflow: hidden; }
+    .skill-item .progress-bar { height: 8px; background: rgba(43, 101, 255, 0.1); border-radius: 4px; margin-top: 0.5rem; overflow: hidden; }
+    .skill-item .progress { height: 100%; background: linear-gradient(90deg, var(--primary), var(--purple)); border-radius: 4px; width: 0%; transition: width 1s ease; }
+    .skill-item:hover .progress { width: 100%; }
+    .skill-desc { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+    .projects-wrapper { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .project-card { background: var(--white); border-radius: 1rem; padding: 1rem; transition: transform 0.25s ease, box-shadow 0.25s ease; cursor: pointer; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 28px rgba(20,36,97,0.15); }
+    .project-card h4 { margin-top: 0; }
+    .project-meta { font-size: 0.9rem; color: var(--muted); margin: 0.45rem 0 0.8rem; }
+    .filter-buttons { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .filter-btn { background: rgba(43, 101, 255, 0.1); color: var(--primary); border: none; border-radius: 0.5rem; padding: 0.5rem 1rem; cursor: pointer; transition: all 0.3s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal.show { display: flex; }
+    .modal-content { background: var(--white); border-radius: 1rem; padding: 2rem; max-width: 500px; width: 90%; position: relative; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: var(--primary); }
+    .timeline-item { margin-bottom: 2rem; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -2.5rem; top: 0.5rem; width: 1rem; height: 1rem; background: var(--primary); border-radius: 50%; }
+    .timeline-item h4 { margin: 0 0 0.5rem; }
+    .contact-form { display: grid; gap: 1rem; }
+    .contact-form input, .contact-form textarea { padding: 0.75rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 0.5rem; font-family: inherit; }
+    .contact-form button { background: var(--primary); color: #fff; border: none; border-radius: 0.5rem; padding: 0.75rem; cursor: pointer; transition: background 0.3s; }
+    .contact-form button:hover { background: var(--purple); }
+    .success-msg { display: none; color: green; margin-top: 1rem; }
+    .contact-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+    .contact-icons a { font-size: 1.5rem; color: var(--text); transition: color 0.3s; }
+    .contact-icons a:hover { color: var(--primary); }
+    .why-hire { text-align: center; }
+    .stats { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; }
+    .stat { text-align: center; }
+    .stat h3 { font-size: 2rem; color: var(--primary); margin: 0; }
+    .stat p { color: var(--muted); margin: 0.5rem 0 0; }
+    .footer { text-align: center; padding: 1rem 0.5rem; background: rgba(43, 101, 255, 0.05); margin-top: 1.3rem; border-top: 1px solid rgba(220, 228, 255, 0.5); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+      .nav-links.show { display: flex; }
+      .hamburger { display: block; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; }
+      .hero-left, .hero-right { display: block; }
+      .hero-left { margin-bottom: 1rem; }
+      .about-cards, .skills-grid, .projects-wrapper { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; gap: 1rem; }
+      .contact-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="spinner"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header>
+    <div class="container nav">
+      <div class="nav-title">Sheeba Afzal</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#why-hire-me">Why Hire Me</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      <div class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-left">
+        <div class="hero-badge"><i class="fas fa-star"></i> Computer Science Student</div>
+        <h1>Sheeba Afzal</h1>
+        <div class="typing" id="typing"></div>
+        <p>Building smart solutions with code and creativity</p>
+        <div class="btn-group">
+          <button class="btn" onclick="scrollToSection('projects')"><i class="fas fa-eye"></i>View Projects</button>
+          <button class="btn secondary" onclick="downloadResume()"><i class="fas fa-download"></i>Download Resume</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="card">
+          <h3>Profile</h3>
+          <p>Strong potential candidate with a goal to convert academic learning into real-world systems, hands-on tool mastery in C, SQL Server, and problem-solving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="card">
+        <h2 class="section-title"><i class="fas fa-user"></i>About Me</h2>
+        <p>Dedicated Computer Science student with strong analytical and problem-solving skills. Passionate about programming and databases, I'm a quick learner and adaptable, focused on building efficient solutions.</p>
+        <div class="about-cards">
+          <div class="about-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h4>Education</h4>
+            <p>Pursuing Computer Science degree with focus on practical applications and real-world projects.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-heart"></i>
+            <h4>Passion</h4>
+            <p>Love solving complex problems and creating efficient, user-friendly software solutions.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-rocket"></i>
+            <h4>Career Goals</h4>
+            <p>Aim to become a skilled software engineer, contributing to innovative tech projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="card">
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <h4>C Programming</h4>
+            <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            <div class="skill-desc">Proficient in C for system programming, data structures, and algorithms.</div>
+          </div>
+          <div class="skill-item">
+            <h4>SQL Server / Database Management</h4>
+            <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            <div class="skill-desc">Experienced in database design, queries, and management with SQL Server.</div>
+          </div>
+          <div class="skill-item">
+            <h4>Prompt Engineering</h4>
+            <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+            <div class="skill-desc">Skilled in crafting effective prompts for AI tools and automation.</div>
+          </div>
+          <div class="skill-item">
+            <h4>Analytical Thinking</h4>
+            <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+            <div class="skill-desc">Strong in logical reasoning, data analysis, and strategic problem approach.</div>
+          </div>
+          <div class="skill-item">
+            <h4>Problem Solving</h4>
+            <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            <div class="skill-desc">Effective in breaking down complex issues and implementing solutions.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="card">
+        <h2 class="section-title"><i class="fas fa-folder-open"></i>Projects</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="c">C Projects</button>
+          <button class="filter-btn" data-filter="sql">SQL Projects</button>
+        </div>
+        <div class="projects-wrapper" id="projectsContainer">
+          <div class="project-card" data-category="c">
+            <h4>Student Management System</h4>
+            <p class="project-meta">C Programming</p>
+            <p>A comprehensive system for managing student records, including enrollment, grades, and attendance tracking.</p>
+          </div>
+          <div class="project-card" data-category="c">
+            <h4>Bank Management System</h4>
+            <p class="project-meta">C Programming</p>
+            <p>Command-line application for banking operations like account creation, transactions, and balance inquiries.</p>
+          </div>
+          <div class="project-card" data-category="sql">
+            <h4>Library Management System</h4>
+            <p class="project-meta">SQL Server / Database</p>
+            <p>Database system for managing book inventory, member registrations, and loan tracking.</p>
+          </div>
+          <div class="project-card" data-category="sql">
+            <h4>Student Result System</h4>
+            <p class="project-meta">SQL Server / Reports</p>
+            <p>System for storing and generating student academic results with detailed reporting capabilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="card">
+        <h2 class="section-title"><i class="fas fa-briefcase"></i>Experience & Courses</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>C Programming Course</h4>
+            <p>Completed certified course with hands-on project experience in system programming and algorithms.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>SQL Server Course</h4>
+            <p>Certified in database design, SQL queries, and data management with practical applications.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Prompt Engineering</h4>
+            <p>Course on crafting effective AI prompts, automation, and AI-assisted development.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Analytical Skills</h4>
+            <p>Training in problem-solving, logical thinking, and data analysis techniques.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="why-hire-me">
+      <div class="card why-hire">
+        <h2 class="section-title"><i class="fas fa-award"></i>Why Hire Me</h2>
+        <p>As a student committed to excellence, I offer a strong foundation in programming, a rapid learning ability, and a passionate approach to technology challenges.</p>
+        <div class="stats">
+          <div class="stat">
+            <h3 id="projectsCount">4</h3>
+            <p>Projects Completed</p>
+          </div>
+          <div class="stat">
+            <h3 id="skillsCount">10</h3>
+            <p>Skills Learned</p>
+          </div>
+        </div>
+        <ul style="text-align: left; max-width: 600px; margin: 2rem auto 0;">
+          <li>Strong programming fundamentals</li>
+          <li>Problem-solving mindset</li>
+          <li>Quick learner</li>
+          <li>Passion for technology</li>
+          <li>Consistent self-improvement</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="card">
+        <h2 class="section-title"><i class="fas fa-envelope"></i>Contact</h2>
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+        <div class="success-msg" id="successMsg">Message sent successfully!</div>
+        <div class="contact-icons">
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <footer class="footer">
+    <p>Connect with me for internship opportunities and entry-level roles.</p>
+    <p>© 2026 Sheeba Afzal. Built for clarity, impact, and recruiter appeal.</p>
+  </footer>
+
+  <div class="modal" id="projectModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <h4>Technologies</h4>
+      <p id="modalTech"></p>
+      <h4>Key Features</h4>
+      <ul id="modalFeatures"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').style.display = 'none';
+      }, 1000);
+    });
+
+    // Typing animation
+    const typingElement = document.getElementById('typing');
+    const texts = ['C Programmer', 'SQL Developer', 'Problem Solver'];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeWriter() {
+      const currentText = texts[textIndex];
+      if (isDeleting) {
+        typingElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      if (!isDeleting && charIndex === currentText.length) {
+        isDeleting = true;
+        setTimeout(typeWriter, 2000);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(typeWriter, 500);
+      } else {
+        setTimeout(typeWriter, isDeleting ? 100 : 200);
+      }
+    }
+    typeWriter();
+
+    // Navigation
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('.section');
+    const hamburger = document.getElementById('hamburger');
+    const navLinksContainer = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('show');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        scrollToSection(targetId);
+        navLinksContainer.classList.remove('show');
+      });
+    });
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Active navigation on scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset;
+      const docHeight = document.body.offsetHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+    });
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+      body.setAttribute('data-theme', body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      themeToggle.innerHTML = body.getAttribute('data-theme') === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Project filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Project modal
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTech = document.getElementById('modalTech');
+    const modalFeatures = document.getElementById('modalFeatures');
+    const modalClose = document.getElementById('modalClose');
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.querySelector('h4').textContent;
+        const meta = card.querySelector('.project-meta').textContent;
+        const desc = card.querySelector('p').textContent;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalTech.textContent = meta;
+        let features = [];
+        if (title === 'Student Management System') {
+          features = ['Student enrollment and profile management', 'Grade calculation and reporting', 'Attendance tracking', 'Search and filter functionality'];
+        } else if (title === 'Bank Management System') {
+          features = ['Account creation and management', 'Deposit and withdrawal operations', 'Transaction history', 'Balance inquiries'];
+        } else if (title === 'Library Management System') {
+          features = ['Book catalog management', 'Member registration', 'Loan and return tracking', 'Overdue notifications'];
+        } else if (title === 'Student Result System') {
+          features = ['Result storage and retrieval', 'Grade analysis and reports', 'Semester-wise performance', 'Certificate generation'];
+        }
+        modalFeatures.innerHTML = features.map(f => `<li>${f}</li>`).join('');
+        modal.classList.add('show');
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+      }
+    });
+
+    // Contact form
+    const contactForm = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simulate form submission
+      successMsg.style.display = 'block';
+      contactForm.reset();
+      setTimeout(() => {
+        successMsg.style.display = 'none';
+      }, 3000);
+    });
+
+    // Stats counter
+    function animateCounter(id, target) {
+      const element = document.getElementById(id);
+      let count = 0;
+      const increment = target / 100;
+      const timer = setInterval(() => {
+        count += increment;
+        element.textContent = Math.floor(count);
+        if (count >= target) {
+          element.textContent = target;
+          clearInterval(timer);
+        }
+      }, 20);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter('projectsCount', 4);
+          animateCounter('skillsCount', 10);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statsObserver.observe(document.getElementById('why-hire-me'));
+
+    // Download resume
+    function downloadResume() {
+      // Placeholder for resume download
+      alert('Resume download functionality would be implemented here.');
+    }
+  </script>
+</body>
+</html>
